@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu de Natal</title>
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="description" content="Menu de Natal da Magic Candies. Encomendas abertas até 18 de dezembro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+  /* Layout: coluna única pensada para telemóvel, cabeçalho com menu fixo, navegação por secções, lista de pratos com preço à direita. */
+  :root {
+    --bg: #f1e6d0;
+    --surface: #f8f0e0;
+    --fg: #3b1f1c;
+    --muted: #6d554c;
+    --line: #dac9a8;
+    --accent: #b01e29;
+    --accent-fg: #fbf4e6;
+    --accent-dark: #8a1520;
+    --leaf: #2f5d3a;
+    --gold: #d9a521;
+    --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --font-body: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  /* Aspeto fixo: fundo bege com detalhes natalícios a vermelho, igual em modo claro e escuro. */
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    position: relative;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 104px;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    z-index: 10; background: var(--bg);
+  }
+  .wrap { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+  .candy {
+    height: 10px; margin-top: 18px; border-radius: 999px;
+    background: repeating-linear-gradient(-45deg, var(--accent) 0 8px, var(--surface) 8px 16px);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+
+  header { padding: 28px 0 28px; border-bottom: 3px dotted var(--accent); }
+  .eyebrow {
+    font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin: 0 0 12px;
+  }
+  h1 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(48px, 14vw, 76px); line-height: .95; letter-spacing: 0;
+    margin: 0 0 14px; text-wrap: balance;
+  }
+  .lead { color: var(--muted); margin: 0; max-width: 46ch; }
+
+  nav {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+    display: flex; gap: 8px; overflow-x: auto; padding: 10px 0;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    flex: none; text-decoration: none; color: var(--fg);
+    border: 1px solid var(--accent); border-radius: 999px;
+    padding: 6px 14px; font-size: 14px; font-weight: 500;
+  }
+  nav a:hover, nav a:focus-visible { background: var(--accent); color: var(--accent-fg); outline: none; }
+
+  .set {
+    margin: 28px 0 8px; padding: 22px; border: 2px solid var(--accent);
+    background: var(--surface); box-shadow: inset 0 0 0 4px var(--surface), inset 0 0 0 5px var(--accent);
+    border-radius: 6px; display: grid; gap: 6px;
+  }
+  .set h2 { font-family: var(--font-display); font-size: 24px; margin: 0; letter-spacing: -.01em; }
+  .set .price { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .set p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  section { padding-top: 32px; scroll-margin-top: 64px; }
+  section > h2 {
+    font-family: var(--font-display); font-size: 36px; font-weight: 700; letter-spacing: 0;
+    margin: 0 0 4px;
+  }
+  section > h2::after {
+    content: ""; display: block; width: 84px; height: 8px; margin-top: 8px;
+    background: radial-gradient(circle at 4px 4px, var(--accent) 0 3px, transparent 3.5px) 0 0 / 14px 8px repeat-x;
+  }
+  section > .note { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 16px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+  li:last-child { border-bottom: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .name { font-weight: 600; font-size: 17px; min-width: 0; }
+  .price-tag { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); white-space: nowrap; }
+  .desc { color: var(--muted); font-size: 15px; margin: 2px 0 0; max-width: 52ch; }
+
+  footer { margin-top: 40px; padding-top: 24px; border-top: 3px dotted var(--accent); display: grid; gap: 10px; font-size: 15px; }
+  footer h2 { font-family: var(--font-display); font-size: 26px; font-weight: 700; margin: 0; }
+  footer p { margin: 0; color: var(--muted); }
+  footer strong { color: var(--fg); user-select: all; }
+
+  .announce { display: grid; gap: 14px; }
+  .announce p { margin: 0; }
+  .announce-lead { font-family: var(--font-display); font-weight: 600; font-style: italic; font-size: 26px; line-height: 1.2; text-wrap: balance; }
+  .deadline { font-weight: 600; color: var(--accent); }
+  .signoff { font-family: var(--font-display); font-weight: 700; font-style: italic; font-size: 24px; color: var(--fg) !important; }
+
+  .folder { margin-top: 28px; }
+  .folder summary {
+    display: flex; align-items: center; gap: 14px; cursor: pointer; list-style: none;
+    padding: 16px 18px; background: var(--surface); border: 2px solid var(--accent); border-radius: 8px;
+    box-shadow: inset 0 0 0 4px var(--surface), inset 0 0 0 5px var(--accent);
+  }
+  .folder summary::-webkit-details-marker { display: none; }
+  .folder summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .folder-ico { width: 52px; height: 44px; flex: none; }
+  .folder-text { display: grid; gap: 2px; min-width: 0; flex: 1; }
+  .folder-title { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.1; }
+  .folder-sub { color: var(--muted); font-size: 14px; }
+  .chev { width: 28px; height: 28px; flex: none; color: var(--accent); transition: transform .2s; }
+  .folder[open] .chev { transform: rotate(180deg); }
+  .folder[open] .hint { display: none; }
+  .folder + .folder { margin-top: 14px; }
+  .pending { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+  .packs { display: grid; gap: 16px; padding-top: 16px; }
+  .pack { background: var(--surface); border: 1px solid var(--accent); border-radius: 8px; padding: 18px 20px; }
+  .pack-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 10px; border-bottom: 2px dotted var(--accent); }
+  .pack h3 { font-family: var(--font-display); font-size: 30px; font-weight: 700; margin: 0; letter-spacing: 0; }
+  .pack-price { font-family: var(--font-display); font-weight: 700; font-size: 36px; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pack li { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px dotted var(--line); font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 1.2; align-items: baseline; }
+  .pack li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .qty { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; min-width: 1.2em; }
+  @media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
+
+  .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 16px; padding-top: 16px; }
+  .item { margin: 0; min-width: 0; }
+  .item figcaption { margin-top: 8px; font-family: var(--font-display); font-weight: 700; font-size: 22px; }
+  .photo {
+    position: relative; aspect-ratio: 4 / 5; max-width: 100%; border: 1px dashed var(--accent); border-radius: 8px;
+    background: var(--surface); display: grid; place-items: center; overflow: hidden;
+  }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .photo svg { width: 42%; opacity: .3; grid-area: 1 / 1; }
+  .photo span { grid-area: 1 / 1; align-self: end; margin-bottom: 8px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+  .info { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--surface); border: 2px solid var(--accent); border-radius: 12px; overflow: hidden; }
+  .info-cell { padding: 20px 10px; text-align: center; display: grid; justify-items: center; align-content: start; gap: 8px; min-width: 0; }
+  .info-cell + .info-cell { border-left: 1px solid var(--line); }
+  .info-cell svg { width: 30px; height: 30px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .info-cell h2 { font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin: 4px 0 0; overflow-wrap: anywhere; }
+  .info-cell p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.35; }
+  .photo.tall { aspect-ratio: 3 / 4; max-width: 420px; }
+
+  .photo:has(img) { border-style: solid; }
+  .banner { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-top: 24px; border: 2px solid var(--accent); border-radius: 12px; }
+  .price-img { display: block; width: 100%; max-width: 520px; height: auto; margin-top: 16px; border: 1px solid var(--accent); border-radius: 8px; background: #fff; }
+
+  .price-card { margin-top: 16px; background: var(--surface); border: 1px solid var(--accent); border-radius: 8px; padding: 8px 20px 12px; }
+  .pl-group + .pl-group { border-top: 3px dotted var(--accent); }
+  .pl-group { padding: 14px 0 4px; }
+  .pl-group h3 { margin: 0 0 4px; font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .pl-group li { padding: 9px 0; border-bottom: 0; }
+  .pl-row { display: flex; align-items: baseline; gap: 8px; }
+  .pl-name { font-family: var(--font-display); font-weight: 600; font-size: 21px; line-height: 1.2; min-width: 0; }
+  .pl-dots { flex: 1 1 16px; min-width: 16px; border-bottom: 2px dotted var(--line); margin-bottom: 4px; }
+  .pl-price { font-family: var(--font-display); font-weight: 700; font-size: 24px; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pl-desc { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+
+  .btn {
+    justify-self: start; display: inline-block; text-decoration: none; text-align: center;
+    background: var(--accent); color: var(--accent-fg); border: 2px solid var(--accent); border-radius: 999px;
+    padding: 14px 32px; font-family: var(--font-body); font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase;
+  }
+  .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+
+  /* Poinsettias decorativas: ficam atrás do texto e cortadas pelos limites da página. */
+  .deco { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .fl { position: absolute; height: auto; }
+  .fl.soft { opacity: .3; }
+  .pl { fill: var(--leaf); }
+  .p1 { fill: var(--accent-dark); }
+  .p2 { fill: var(--accent); }
+  .gd { fill: var(--gold); }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+
+<div class="deco" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <g id="poi">
+        <g class="pl">
+          <path d="M0 0C12 -12 12 -34 0 -48C-12 -34 -12 -12 0 0Z" transform="rotate(30)"/>
+          <path d="M0 0C12 -12 12 -34 0 -48C-12 -34 -12 -12 0 0Z" transform="rotate(90)"/>
+          <path d="M0 0C12 -12 12 -34 0 -48C-12 -34 -12 -12 0 0Z" transform="rotate(150)"/>
+          <path d="M0 0C12 -12 12 -34 0 -48C-12 -34 -12 -12 0 0Z" transform="rotate(210)"/>
+          <path d="M0 0C12 -12 12 -34 0 -48C-12 -34 -12 -12 0 0Z" transform="rotate(270)"/>
+          <path d="M0 0C12 -12 12 -34 0 -48C-12 -34 -12 -12 0 0Z" transform="rotate(330)"/>
+        </g>
+        <g class="p1">
+          <path d="M0 0C14 -12 14 -32 0 -44C-14 -32 -14 -12 0 0Z"/>
+          <path d="M0 0C14 -12 14 -32 0 -44C-14 -32 -14 -12 0 0Z" transform="rotate(45)"/>
+          <path d="M0 0C14 -12 14 -32 0 -44C-14 -32 -14 -12 0 0Z" transform="rotate(90)"/>
+          <path d="M0 0C14 -12 14 -32 0 -44C-14 -32 -14 -12 0 0Z" transform="rotate(135)"/>
+          <path d="M0 0C14 -12 14 -32 0 -44C-14 -32 -14 -12 0 0Z" transform="rotate(180)"/>
+          <path d="M0 0C14 -12 14 -32 0 -44C-14 -32 -14 -12 0 0Z" transform="rotate(225)"/>
+          <path d="M0 0C14 -12 14 -32 0 -44C-14 -32 -14 -12 0 0Z" transform="rotate(270)"/>
+          <path d="M0 0C14 -12 14 -32 0 -44C-14 -32 -14 -12 0 0Z" transform="rotate(315)"/>
+        </g>
+        <g class="p2">
+          <path d="M0 0C11 -9 11 -25 0 -34C-11 -25 -11 -9 0 0Z" transform="rotate(22)"/>
+          <path d="M0 0C11 -9 11 -25 0 -34C-11 -25 -11 -9 0 0Z" transform="rotate(82)"/>
+          <path d="M0 0C11 -9 11 -25 0 -34C-11 -25 -11 -9 0 0Z" transform="rotate(142)"/>
+          <path d="M0 0C11 -9 11 -25 0 -34C-11 -25 -11 -9 0 0Z" transform="rotate(202)"/>
+          <path d="M0 0C11 -9 11 -25 0 -34C-11 -25 -11 -9 0 0Z" transform="rotate(262)"/>
+          <path d="M0 0C11 -9 11 -25 0 -34C-11 -25 -11 -9 0 0Z" transform="rotate(322)"/>
+        </g>
+        <g class="gd">
+          <circle cx="0" cy="0" r="5"/>
+          <circle cx="6" cy="-3" r="3"/>
+          <circle cx="-5" cy="-5" r="3"/>
+          <circle cx="-3" cy="6" r="3"/>
+          <circle cx="5" cy="5" r="2.5"/>
+        </g>
+      </g>
+    </defs>
+  </svg>
+  <svg class="fl" viewBox="-50 -50 100 100" style="top:-28px;left:-28px;width:104px;transform:rotate(-14deg)"><use href="#poi"/></svg>
+  <svg class="fl" viewBox="-50 -50 100 100" style="top:-34px;right:-30px;width:112px;transform:rotate(18deg)"><use href="#poi"/></svg>
+  <svg class="fl" viewBox="-50 -50 100 100" style="bottom:-30px;left:-30px;width:112px;transform:rotate(24deg)"><use href="#poi"/></svg>
+  <svg class="fl" viewBox="-50 -50 100 100" style="bottom:-26px;right:-26px;width:100px;transform:rotate(-20deg)"><use href="#poi"/></svg>
+  <svg class="fl soft" viewBox="-50 -50 100 100" style="top:16%;left:-18px;width:56px;transform:rotate(10deg)"><use href="#poi"/></svg>
+  <svg class="fl soft" viewBox="-50 -50 100 100" style="top:31%;right:-16px;width:64px;transform:rotate(-30deg)"><use href="#poi"/></svg>
+  <svg class="fl soft" viewBox="-50 -50 100 100" style="top:48%;left:-22px;width:68px;transform:rotate(35deg)"><use href="#poi"/></svg>
+  <svg class="fl soft" viewBox="-50 -50 100 100" style="top:63%;right:-14px;width:52px;transform:rotate(5deg)"><use href="#poi"/></svg>
+  <svg class="fl soft" viewBox="-50 -50 100 100" style="top:79%;left:-12px;width:48px;transform:rotate(-18deg)"><use href="#poi"/></svg>
+</div>
+
+<div class="wrap">
+  <div class="candy" aria-hidden="true"></div>
+  <header>
+    <p class="eyebrow">Magic Candies · Natal 2026</p>
+    <h1>Menu de Natal</h1>
+    <div class="announce">
+      <p class="announce-lead">🎄✨ O nosso Menu de Natal já está disponível e as encomendas estão oficialmente abertas ❤️</p>
+      <p class="lead">Se já estás a pensar na mesa de Natal, este é o momento ideal para escolheres os teus favoritos e garantires a tua encomenda.</p>
+      <p class="deadline">✨ Agenda aberta até dia 18 de dezembro, ou até esgotarem as quantidades disponíveis.</p>
+      <p class="lead">Não deixes para a última hora! Será um prazer fazer parte da sua mesa de Natal ❤️</p>
+      <a class="btn" href="https://ig.me/m/magic_ccandies" target="_blank" rel="noopener">Encomendar</a>
+    </div>
+  </header>
+
+
+  <div class="info" role="list">
+    <div class="info-cell" role="listitem">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <h2>Encomendas</h2>
+      <p>até 18 de dezembro</p>
+    </div>
+    <div class="info-cell" role="listitem">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3.1 8-7.5 9.5-4.4-1.5-7.5-5-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+      <h2>Sinal de 50%</h2>
+      <p>reserva a sua encomenda</p>
+    </div>
+    <div class="info-cell" role="listitem">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
+      <h2>Levantamento</h2>
+      <p>Alto dos Barronhos, Carnaxide, 24 dez</p>
+      <p>das 12:00 às 16:30</p>
+    </div>
+  </div>
+
+  <section id="bolos">
+    <h2>Bolos Caseiros</h2>
+    <div class="items">
+        <figure class="item">
+          <div class="photo"><img src="img/bolo-caseiro.jpg" alt="Bolo de Canela" loading="lazy" style="object-position:50% 60%"></div>
+          <figcaption>Bolo de Canela</figcaption>
+        </figure>
+        <figure class="item">
+          <div class="photo"><img src="img/bolo-vulcao.jpg" alt="Bolo de Cenoura com Brigadeiro Tradicional" loading="lazy" style="object-position:50% 40%"></div>
+          <figcaption>Bolo de Cenoura com Brigadeiro Tradicional</figcaption>
+        </figure>
+        <figure class="item">
+          <div class="photo"><img src="img/red-velvet.jpg" alt="Bolo Piscina com Frutas" loading="lazy" style="object-position:50% 80%"></div>
+          <figcaption>Bolo Piscina com Frutas</figcaption>
+        </figure>
+        <figure class="item">
+          <div class="photo"><img src="img/leite-ninho.jpg" alt="Bolo Vulcão de Leite Nido" loading="lazy" style="object-position:50% 75%"></div>
+          <figcaption>Bolo Vulcão de Leite Nido</figcaption>
+        </figure>
+        <figure class="item">
+          <div class="photo"><img src="img/vulcao-red-velvet.jpg" alt="Bolo Vulcão de Red Velvet" loading="lazy" style="object-position:50% 50%"></div>
+          <figcaption>Bolo Vulcão de Red Velvet</figcaption>
+        </figure>
+        <figure class="item">
+          <div class="photo"><img src="img/bolos-diversos.jpg" alt="Bolos Diversos" loading="lazy" style="object-position:50% 70%"></div>
+          <figcaption>Bolos Diversos</figcaption>
+        </figure>
+    </div>
+  </section>
+
+  <section id="cheesecakes">
+    <h2>Cheesecakes</h2>
+    <div class="items">
+        <figure class="item">
+          <div class="photo"><img src="img/cheesecake-frutos.jpg" alt="Cheesecake de Frutos Vermelhos" loading="lazy" style="object-position:50% 75%"></div>
+          <figcaption>Cheesecake de Frutos Vermelhos</figcaption>
+        </figure>
+        <figure class="item">
+          <div class="photo"><img src="img/cheesecake-oreo.jpg" alt="Cheesecake de Oreo" loading="lazy" style="object-position:50% 50%"></div>
+          <figcaption>Cheesecake de Oreo</figcaption>
+        </figure>
+        <figure class="item">
+          <div class="photo"><img src="img/cheesecake-manga.jpg" alt="Cheesecake de Manga" loading="lazy" style="object-position:50% 60%"></div>
+          <figcaption>Cheesecake de Manga</figcaption>
+        </figure>
+    </div>
+  </section>
+
+  <section id="tartes">
+    <h2>Tartes, Tortas e Pudins</h2>
+    <div class="items">
+        <figure class="item">
+          <div class="photo"><img src="img/tarte.jpg" alt="Tarte com Doce de Leite, Amendoim e Coco" loading="lazy" style="object-position:50% 85%"></div>
+          <figcaption>Tarte com Doce de Leite, Amendoim e Coco</figcaption>
+        </figure>
+        <figure class="item">
+          <div class="photo"><img src="img/torta.jpg" alt="Torta (Goiaba ou Doce de Leite)" loading="lazy" style="object-position:50% 55%"></div>
+          <figcaption>Torta (Goiaba ou Doce de Leite)</figcaption>
+        </figure>
+        <figure class="item">
+          <div class="photo"><img src="img/pudim.jpg" alt="Pudim de Leite" loading="lazy" style="object-position:50% 75%"></div>
+          <figcaption>Pudim de Leite</figcaption>
+        </figure>
+    </div>
+  </section>
+
+  <details class="folder" id="packs">
+    <summary>
+      <svg class="folder-ico" viewBox="0 0 48 40" aria-hidden="true"><path class="p1" d="M2 8a4 4 0 0 1 4-4h11l5 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/><path class="p2" d="M2 16a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/></svg>
+      <span class="folder-text"><span class="folder-title">Packs de Natal</span><span class="folder-sub">3 packs<span class="hint"> · toca para abrir</span></span></span>
+      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </summary>
+    <div class="packs">
+      <article class="pack">
+        <div class="pack-head"><h3>Pack 1</h3><span class="pack-price">34 €</span></div>
+        <ul>
+        <li><span class="qty">1</span><span>Tarte</span></li>
+        <li><span class="qty">1</span><span>Pudim de Leite</span></li>
+        </ul>
+      </article>
+      <article class="pack">
+        <div class="pack-head"><h3>Pack 2</h3><span class="pack-price">62 €</span></div>
+        <ul>
+        <li><span class="qty">1</span><span>Bolo Caseiro</span></li>
+        <li><span class="qty">1</span><span>Torta</span></li>
+        <li><span class="qty">1</span><span>Pudim de Leite</span></li>
+        </ul>
+      </article>
+      <article class="pack">
+        <div class="pack-head"><h3>Pack 3</h3><span class="pack-price">120 €</span></div>
+        <ul>
+        <li><span class="qty">1</span><span>Bolo vulcão</span></li>
+        <li><span class="qty">1</span><span>Bolo Caseiro</span></li>
+        <li><span class="qty">1</span><span>Cheesecake</span></li>
+        <li><span class="qty">1</span><span>Tarte</span></li>
+        <li><span class="qty">1</span><span>Pudim de Leite</span></li>
+        </ul>
+      </article>
+    </div>
+  </details>
+
+  <section id="precario">
+    <h2>Preçário</h2>
+    <div class="price-card">
+        <div class="pl-group">
+          <h3>Bolos</h3>
+          <ul>
+          <li>
+            <div class="pl-row"><span class="pl-name">Bolo Vulcão de Red Velvet</span><span class="pl-dots" aria-hidden="true"></span><span class="pl-price">32 €</span></div>
+          </li>
+          <li>
+            <div class="pl-row"><span class="pl-name">Bolo Vulcão de Leite Nido</span><span class="pl-dots" aria-hidden="true"></span><span class="pl-price">32 €</span></div>
+          </li>
+          <li>
+            <div class="pl-row"><span class="pl-name">Bolo de Canela</span><span class="pl-dots" aria-hidden="true"></span><span class="pl-price">28 €</span></div>
+          </li>
+          <li>
+            <div class="pl-row"><span class="pl-name">Bolo de Cenoura com Brigadeiro Tradicional</span><span class="pl-dots" aria-hidden="true"></span><span class="pl-price">28 €</span></div>
+          </li>
+          <li>
+            <div class="pl-row"><span class="pl-name">Bolo Piscina com Frutas</span><span class="pl-dots" aria-hidden="true"></span><span class="pl-price">38 €</span></div>
+          </li>
+          <li>
+            <div class="pl-row"><span class="pl-name">Bolo Simples sem Cobertura</span><span class="pl-dots" aria-hidden="true"></span><span class="pl-price">20 €</span></div>
+          </li>
+          </ul>
+        </div>
+        <div class="pl-group">
+          <h3>Cheesecakes</h3>
+          <ul>
+          <li>
+            <div class="pl-row"><span class="pl-name">Cheesecake de Frutos Vermelhos</span><span class="pl-dots" aria-hidden="true"></span><span class="pl-price">28 €</span></div>
+          </li>
+          <li>
+            <div class="pl-row"><span class="pl-name">Cheesecake de Oreo</span><span class="pl-dots" aria-hidden="true"></span><span class="pl-price">28 €</span></div>
+          </li>
+          <li>
+            <div class="pl-row"><span class="pl-name">Cheesecake de Manga</span><span class="pl-dots" aria-hidden="true"></span><span class="pl-price">28 €</span></div>
+          </li>
+          </ul>
+        </div>
+        <div class="pl-group">
+          <h3>Tartes, Tortas e Pudins</h3>
+          <ul>
+          <li>
+            <div class="pl-row"><span class="pl-name">Tarte com Doce de Leite, Amendoim e Coco</span><span class="pl-dots" aria-hidden="true"></span><span class="pl-price">18 €</span></div>
+          </li>
+          <li>
+            <div class="pl-row"><span class="pl-name">Torta (Goiaba ou Doce de Leite)</span><span class="pl-dots" aria-hidden="true"></span><span class="pl-price">18 €</span></div>
+          </li>
+          <li>
+            <div class="pl-row"><span class="pl-name">Pudim de Leite</span><span class="pl-dots" aria-hidden="true"></span><span class="pl-price">18 €</span></div>
+          </li>
+          </ul>
+        </div>
+    </div>
+  </section>
+
+  <footer>
+    <h2>Alergias e intolerâncias</h2>
+    <p>Informa-nos de qualquer alergia ou intolerância ao encomendar.</p>
+    <a class="btn" href="https://ig.me/m/magic_ccandies" target="_blank" rel="noopener">Encomendar</a>
+    <p class="signoff">Magic Candies — um Natal ainda mais doce! ✨</p>
+  </footer>
+</div>
+
+</body>
+</html>
