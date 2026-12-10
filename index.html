@@ -52,10 +52,15 @@
     box-shadow: 0 0 0 1px var(--accent);
   }
 
-  header { padding: 28px 0 28px; border-bottom: 3px dotted var(--accent); }
+  header { padding: 56px 0 28px; border-bottom: 3px dotted var(--accent); }
   .eyebrow {
-    font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--accent); font-weight: 600; margin: 0 0 12px;
+    font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin: 0 0 2px;
+    text-align: center; padding-inline: 24px; text-wrap: balance;
+  }
+  .byline {
+    margin: 0 0 22px; text-align: center; color: var(--muted);
+    font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 16px; line-height: 1.2;
   }
   h1 {
     font-family: var(--font-display); font-weight: 700;
@@ -256,6 +261,7 @@
   <div class="candy" aria-hidden="true"></div>
   <header>
     <p class="eyebrow">Magic Candies · Natal 2026</p>
+    <p class="byline">Taís Borja</p>
     <h1>Menu de Natal</h1>
     <div class="announce">
       <p class="announce-lead">🎄✨ O nosso Menu de Natal já está disponível e as encomendas estão oficialmente abertas ❤️</p>
